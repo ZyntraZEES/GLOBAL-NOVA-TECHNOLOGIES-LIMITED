@@ -184,6 +184,18 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
 .work .im{aspect-ratio:3/2;overflow:hidden}
 .work .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .work:hover .im img{transform:scale(1.05)}
+.work.live{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.work.live .im{position:relative}
+.work .bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.work .bar i{width:9px;height:9px;border-radius:50%;background:#FF5F57;flex:none}.work .bar i+i{background:#FEBC2E}.work .bar i+i+i{background:#28C840}
+.work .bar span{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 10px;border-radius:7px;background:#F1F5FF;font:600 12px Manrope;color:var(--m)}
+.work .bar span:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2);vertical-align:1px}
+.work .go{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;background:var(--grad);color:#fff;font:700 13px Sora;box-shadow:0 10px 26px rgba(31,92,255,.4);transform:translateY(6px);opacity:.92;transition:transform .35s var(--ease),opacity .35s}
+.work .go svg{width:15px;height:15px;transition:transform .35s var(--ease)}
+.work.live:hover .go,.work.live:focus-visible .go{transform:none;opacity:1}
+.work.live:hover .go svg{transform:translate(2px,-2px)}
+.work.live:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media(max-width:760px){.work .bar{padding:7px 10px}.work .bar span{font-size:11px}.work .go{right:10px;bottom:10px;padding:7px 11px;font-size:11.5px;transform:none;opacity:1}}
 .work .tx{padding:20px 22px 24px}
 .work .cat{font:700 11.5px Sora;letter-spacing:.18em;text-transform:uppercase;color:var(--c2)}
 .work h3{font-size:22px;margin:8px 0 6px}
@@ -247,6 +259,7 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
 .fd h3{font-size:clamp(22px,2.4vw,28px);margin:14px 0 4px}
 .fd p{color:var(--m);font-weight:600}
 .fd p.fs{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;padding:7px 12px;border-radius:10px;background:#EEF3FF;border:1px solid rgba(31,92,255,.18)}
+
 .fd p.fs svg{width:16px;height:16px;flex:none;color:var(--b)}
 .fd p.fs span{white-space:nowrap;font:700 13.5px Sora;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fd .sk{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
@@ -438,9 +451,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="count"><b id="wn">01</b> / 06</div>
     </div>
     <div class="track2" id="track">
-      <article class="work rv"><div class="im"><img src="assets/img/agp.webp" alt="AGP Kohat" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">E-Commerce</span><h3>AGP Kohat</h3><p>Premium tech marketplace with custom PC builder and a fast, conversion-first checkout.</p></div></article>
+      <a class="work live rv" href="https://agpkohat.store/" target="_blank" rel="noopener" aria-label="Visit AGP Kohat website"><div class="im"><div class="bar"><i></i><i></i><i></i><span>agpkohat.store</span></div><img src="assets/img/agp.webp" alt="AGP Kohat" loading="lazy" width="1100" height="733"><span class="go">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div><div class="tx"><span class="cat">E-Commerce</span><h3>AGP Kohat</h3><p>Premium tech marketplace with custom PC builder and a fast, conversion-first checkout.</p></div></a>
       <article class="work rv"><div class="im"><img src="assets/img/royalbaku.webp" alt="Royal Baku" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Travel &amp; Mobility</span><h3>Royal Baku</h3><p>Luxury car rentals, chauffeur services and curated Azerbaijan tours in one platform.</p></div></article>
-      <article class="work rv"><div class="im"><img src="assets/img/saqib.webp" alt="Saqib Mobiles" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Digital Retail</span><h3>Saqib Mobiles</h3><p>A mobile showroom turned into a smooth digital shopping experience.</p></div></article>
+      <a class="work live rv" href="https://saqibmobileskohat.store/" target="_blank" rel="noopener" aria-label="Visit Saqib Mobiles website"><div class="im"><div class="bar"><i></i><i></i><i></i><span>saqibmobileskohat.store</span></div><img src="assets/img/saqib.webp" alt="Saqib Mobiles" loading="lazy" width="1100" height="733"><span class="go">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div><div class="tx"><span class="cat">Digital Retail</span><h3>Saqib Mobiles</h3><p>A mobile showroom turned into a smooth digital shopping experience.</p></div></a>
       <article class="work rv"><div class="im"><img src="assets/img/shaheen.webp" alt="Shaheen Express" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Transport</span><h3>Shaheen Express</h3><p>Intercity bus booking with route discovery and a simple passenger journey.</p></div></article>
       <article class="work rv"><div class="im"><img src="assets/img/broadway.webp" alt="Broadway Eatery" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Food &amp; Hospitality</span><h3>Broadway Eatery</h3><p>Mobile-first menu browsing and online ordering for a modern restaurant.</p></div></article>
       <article class="work rv"><div class="im"><img src="assets/img/gull.webp" alt="Gull Fabrics" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Fashion &amp; Lifestyle</span><h3>Gull Fabrics</h3><p>Premium fabric storefront built for easy discovery and online shopping.</p></div></article>
@@ -503,21 +516,21 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         </div>
       </div>
       <div class="fd co rv" style="--d:.1s">
-        <div class="ph"><img src="assets/img/arsalan.webp" alt="Arsalan Khan" loading="lazy" width="640" height="640"></div>
-        <div class="tx">
-          <span class="role">Co-Founder</span>
-          <h3>Arsalan Khan</h3>
-          <p>Marketing &amp; Sales Manager</p>
-          <div class="sk"><span>Marketing</span><span>Sales</span><span>Growth</span></div>
-        </div>
-      </div>
-      <div class="fd co rv" style="--d:.2s">
         <div class="ph"><img src="assets/img/ishaq.webp" alt="Ishaq Hussain" loading="lazy" width="640" height="640"></div>
         <div class="tx">
-          <span class="role">Co-Founder</span>
+          <span class="role">Co-Founder &amp; COO</span>
           <h3>Ishaq Hussain</h3>
           <p>Frontend Web &amp; App</p>
           <div class="sk"><span>Frontend</span><span>Apps</span><span>Web</span></div>
+        </div>
+      </div>
+      <div class="fd co rv" style="--d:.2s">
+        <div class="ph"><img src="assets/img/iqbal.webp" alt="Iqbal Khan" loading="lazy" width="640" height="640"></div>
+        <div class="tx">
+          <span class="role">Co-Founder</span>
+          <h3>Iqbal Khan</h3>
+          <p>Marketing &amp; Sales Manager</p>
+          <div class="sk"><span>Marketing</span><span>Sales</span><span>Growth</span></div>
         </div>
       </div>
     </div>
@@ -531,7 +544,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="mem rv" style="--d:0.2s"><img src="assets/img/bilal.webp" alt="Bilal Ahmed" loading="lazy" width="560" height="751"><h4>Bilal Ahmed</h4><div class="r">Marketing Partner</div><p>London, UK</p></div>
         <div class="mem rv" style="--d:0.25s"><img src="assets/img/faizan.webp" alt="Faizan" loading="lazy" width="560" height="640"><h4>Faizan</h4><div class="r">Marketing Manager</div><p>Dubai, UAE</p></div>
       </div></div>
-      <div class="cg"><div class="grp rv">Management</div><div class="crew c1">
+      <div class="cg"><div class="grp rv">Core Team</div><div class="crew c1">
         <div class="mem rv" style="--d:0.05s"><img src="assets/img/hammad.webp" alt="Hammad Khan" loading="lazy" width="560" height="840"><h4>Hammad Khan</h4><div class="r">Frontend Developer</div><p>Web Developer</p></div>
       </div></div>
     </div>
@@ -559,6 +572,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <h2 class="h2 rv">Tell us what you're <span class="grad">building</span></h2>
       <p class="lead rv">Every message is read by our team. We'll get back to you with clear next steps and a tailored estimate.</p>
       <div class="ways">
+        <a class="way rv" href="https://wa.me/923227525198?text=Hi%20Global%20Nova%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><span class="ic" style="background:#E7F8EE;color:#16A34A"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>WhatsApp (official)</small><b>+92 322 7525198</b></span></a>
         <a class="way rv" href="mailto:ahmiikhanx885@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Email</small><b>ahmiikhanx885@gmail.com</b></span></a>
         <div class="way rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 00-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Location</small><b>Hong Kong / Pakistan · 24/7</b></span></div>
       </div>
