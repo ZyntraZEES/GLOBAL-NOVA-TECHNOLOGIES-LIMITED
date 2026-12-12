@@ -101,7 +101,7 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
 .orb .spin b{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
 .orb .spin.s2 b{background:#1F5CFF;box-shadow:0 0 14px rgba(31,92,255,.7);width:9px;height:9px;margin-left:-4.5px;top:-4.5px}
 @keyframes rot{to{transform:rotate(360deg)}}
-.orb .globe{position:absolute;inset:4%;display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.orb .globe{position:absolute;inset:4%;display:grid;place-items:center;animation:float 6s ease-in-out infinite;will-change:transform}
 .orb .globe img{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(31,92,255,.28))}
 @keyframes float{50%{transform:translateY(-14px)}}
 .chip{position:absolute;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgba(16,42,110,.12);font:700 13px Sora;display:flex;align-items:center;gap:8px;white-space:nowrap;animation:float 7s ease-in-out infinite}
@@ -164,7 +164,7 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
 .prod.fix{background:linear-gradient(135deg,#0B1F5C,#1F5CFF)}
 .prod.rydo{background:linear-gradient(135deg,#2E1065,#7C3AED)}
 .prod.rydo .pic{display:grid;place-items:center;background:radial-gradient(circle at 60% 40%,rgba(168,85,247,.55),transparent 60%)}
-.prod.rydo .pic img{width:58%;height:auto;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite}
+.prod.rydo .pic img{width:58%;height:auto;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite;will-change:transform}
 @media(max-width:860px){
   .prod{grid-template-columns:1fr;min-height:0;top:80px}
   .prod:nth-child(2){top:92px}
@@ -264,7 +264,19 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
 .fd p.fs span{white-space:nowrap;font:700 13.5px Sora;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fd .sk{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .fd .sk span{padding:5px 10px;border-radius:8px;font:600 12px Manrope;background:#F1F5FF;color:var(--t)}
-.crews{display:grid;grid-template-columns:1fr 3fr 1fr;gap:16px;margin-top:34px}
+.feat-row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:22px}
+.feat-row-2{margin-top:26px}
+.star{--a:#1F5CFF;--a2:#7C3AED;--tint:#EEF3FF;--bd:rgba(31,92,255,.22);--glow:rgba(31,92,255,.12);position:relative;display:grid;grid-template-columns:150px 1fr;width:min(520px,100%);border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--tint),#fff 60%);border:1px solid var(--bd);box-shadow:0 18px 44px var(--glow)}
+.star.wmn{--a:#DB2777;--a2:#C026D3;--tint:#FFF5FA;--bd:rgba(219,39,119,.22);--glow:rgba(219,39,119,.12)}
+.star:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--a),var(--a2))}
+.star .ph{background:var(--tint)}
+.star .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.star .tx{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.star .crown{font:700 11px Sora;letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.star h3{font-size:26px;margin:8px 0 8px}
+.star .role{display:inline-flex;padding:6px 12px;border-radius:99px;font:700 12px Sora;color:#fff;background:linear-gradient(90deg,var(--a),var(--a2))}
+.star p{margin-top:10px;color:var(--m);font-weight:600}
+.crews{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:34px}
 .crew{display:grid;gap:14px;margin-top:14px}
 .crew.c1{grid-template-columns:1fr}.crew.c2{grid-template-columns:repeat(2,1fr)}.crew.c3{grid-template-columns:repeat(3,1fr)}
 .grp .sm{display:none}
@@ -278,7 +290,7 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
 .mem p{color:var(--m);font-size:12.5px;line-height:1.4}
 .grp{display:flex;gap:10px;align-items:center;font:700 13px Sora;letter-spacing:.2em;text-transform:uppercase;color:var(--m)}
 .grp:after{content:"";flex:1;height:1px;background:var(--line)}
-@media(max-width:1000px){.crews{grid-template-columns:1fr 1fr}.cg.gp{grid-column:1/-1;order:-1}}
+@media(max-width:1000px){.crews{grid-template-columns:1fr}.cg:not(.gp) .crew{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){
   .founders{grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
   .fd{grid-template-columns:1fr;border-radius:20px}
@@ -295,6 +307,7 @@ nav .btn{padding:11px 18px;font-size:14px;border-radius:12px}
   .fd p.fs{padding:5px 9px;gap:6px;margin-top:4px}.fd p.fs svg{width:13px;height:13px}.fd p.fs span{font-size:11.5px;line-height:1.3;white-space:normal}
   .grp{font-size:10.5px;letter-spacing:.14em;white-space:nowrap}
   .grp .lg{display:none}.grp .sm{display:inline}
+  .feat-row{margin-top:12px}.feat-row-2{margin-top:16px}.star{grid-template-columns:110px 1fr;border-radius:20px}.star .tx{padding:14px 16px}.star h3{font-size:20px;margin:6px 0}.star .role{font-size:10.5px;padding:5px 9px}.star p{font-size:12.5px;margin-top:6px}.star .crown{font-size:9.5px}
   .crews{gap:10px;margin-top:24px}.crew{gap:10px;margin-top:10px}
   .mem{padding:14px 6px}
   .mem img{width:60px;height:60px}
@@ -345,13 +358,112 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   *,*:before,*:after{animation:none!important;transition:none!important}
   .rv,.hero .fade,.hero h1 .w{opacity:1;transform:none}
 }
+
+/* ===== team (redesign) ===== */
+.tm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.tm-head .lead{margin-top:2px}
+.tm-meta{display:flex;gap:10px;flex-wrap:wrap}
+.tm-meta span{padding:10px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font:600 13.5px Sora;color:var(--m)}
+.tm-meta b{font-size:18px;margin-right:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tm-tier{display:flex;align-items:center;gap:14px;margin:58px 0 18px;font:700 12px Sora;letter-spacing:.24em;text-transform:uppercase;color:var(--m)}
+.tm-tier:after{content:"";flex:1;height:1px;background:var(--line)}
+.tm-badge{align-self:flex-start;display:inline-flex;padding:7px 14px;border-radius:99px;background:var(--grad);font:700 12.5px Sora;color:#fff;box-shadow:0 8px 20px rgba(31,92,255,.25)}
+.tm-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.tm-chips span{padding:6px 11px;border-radius:9px;font:600 12.5px Manrope}
+/* founder */
+.tm-lead{position:relative;display:grid;grid-template-columns:230px 1fr;border-radius:30px;overflow:hidden;color:#fff;background:radial-gradient(110% 130% at 100% 0%,#1E3A8A 0%,#0A1836 58%);box-shadow:0 30px 70px rgba(10,24,54,.22)}
+.tm-lead:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.tm-lead .ph{position:relative;min-height:400px;background:#0F2150}
+.tm-lead .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.tm-lead .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 62%,#0A1836)}
+.tm-lead .tx{position:relative;padding:30px 44px;display:flex;flex-direction:column;justify-content:center}
+.tm-lead h3{font-size:clamp(28px,3.4vw,42px);margin:16px 0 10px;letter-spacing:-.03em}
+.tm-lead .sub{display:inline-flex;align-items:center;gap:9px;color:#BFD3FF;font-weight:700;font-size:16px}
+.tm-lead .sub svg{width:18px;height:18px;flex:none;color:#7DB4FF}
+.tm-lead .tm-chips span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#E3ECFF}
+/* co-founders */
+.tm-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tm-co{position:relative;aspect-ratio:1/1.02;border-radius:26px;overflow:hidden;background:#E8EEFB;box-shadow:var(--sh);isolation:isolate}
+.tm-co>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .8s var(--ease)}
+.tm-co:hover>img{transform:scale(1.04)}
+.tm-co .ov{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 26px;background:linear-gradient(180deg,rgba(10,24,54,0),rgba(10,24,54,.88) 55%);color:#fff}
+.tm-glass{display:inline-flex;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font:700 12px Sora}
+.tm-co h3{font-size:clamp(22px,2.4vw,30px);margin:12px 0 4px}
+.tm-co p{color:#C9D6F5;font-weight:600}
+.tm-co .tm-chips{margin-top:12px}
+.tm-co .tm-chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff}
+/* leadership row: founder + Eman */
+.tm-top{display:grid;grid-template-columns:1fr}
+.tm-lead .ph{padding:18px 0 18px 18px;background:none;min-height:0;display:flex;align-items:center}
+.tm-lead .ph img{position:relative;inset:auto;height:auto;width:100%;min-height:0;aspect-ratio:5/6;object-position:50% 25%;border-radius:20px;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.tm-lead .ph:after{display:none}
+.tm-queen{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#FFF5FA,#fff 70%);border:1px solid rgba(219,39,119,.2);box-shadow:0 24px 56px rgba(219,39,119,.13)}
+.tm-queen:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;z-index:2;background:linear-gradient(90deg,#DB2777,#C026D3,#A855F7)}
+.tm-queen .ph{position:relative;flex:1;min-height:230px;margin:18px 18px 0;border-radius:22px;overflow:hidden;background:#FCE7F3}
+.tm-queen .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.tm-queen .tx{padding:20px 24px 26px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.tm-queen .crown{font:700 11px Sora;letter-spacing:.2em;text-transform:uppercase;color:#DB2777}
+.tm-queen h3{font-size:30px;margin:8px 0 10px}
+.tm-queen .tm-badge{align-self:center;background:linear-gradient(90deg,#DB2777,#C026D3);box-shadow:0 8px 20px rgba(219,39,119,.25)}
+.tm-queen p{margin-top:10px;color:var(--m);font-weight:600}
+/* Mazhar: creator strip */
+.tm-strip{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:22px 30px 22px 22px;border-radius:26px;overflow:hidden;color:#fff;background:linear-gradient(110deg,#0A1836 0%,#1E3A8A 55%,#5B21B6 100%);box-shadow:0 22px 50px rgba(30,58,138,.25)}
+.tm-strip:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.45),transparent 70%);pointer-events:none}
+.tm-strip .av{width:108px;height:108px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#25F4EE,#7C3AED,#FE2C55);flex:none}
+.tm-strip .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 40%;border:3px solid #0F1E4A}
+.tm-strip .k{font:700 11.5px Sora;letter-spacing:.18em;text-transform:uppercase;color:#93C5FD}
+.tm-strip h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 6px}
+.tm-strip p{color:#C9D6F5;font-weight:600;max-width:460px}
+.tm-strip .tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:300px}
+.tm-strip .tags span{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font:700 12px Sora}
+/* partners + core */
+.tm-crew{display:grid;grid-template-columns:3fr 1fr;gap:22px}
+.tm-grid{display:grid;gap:14px}.tm-grid.g3{grid-template-columns:repeat(3,1fr)}.tm-grid.g1{grid-template-columns:1fr}
+.tm-m{padding:24px 14px 20px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-align:center;transition:transform .35s var(--ease),border-color .35s}
+.tm-m:hover{transform:translateY(-5px);border-color:rgba(31,92,255,.3)}
+.tm-m .av{width:92px;height:92px;margin:0 auto 14px;padding:3px;border-radius:50%;background:var(--grad)}
+.tm-m .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #fff}
+.tm-m h4{font-size:16px}
+.tm-m .r{font:700 10.5px Sora;letter-spacing:.08em;text-transform:uppercase;color:var(--c2);margin:6px 0 8px}
+.tm-m p{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--bg2);color:var(--m);font-size:12.5px;font-weight:600}
+.tm-m p svg{width:13px;height:13px;flex:none}
+@media(max-width:1000px){.tm-crew{grid-template-columns:1fr}.tm-grid.g1{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.tm-top{grid-template-columns:1fr}.tm-queen{display:grid;grid-template-columns:220px 1fr}.tm-queen .ph{margin:18px 0 18px 18px;min-height:240px}.tm-queen .tx{justify-content:center}.tm-strip{grid-template-columns:auto 1fr}.tm-strip .tags{grid-column:1/-1;justify-content:flex-start;max-width:none}}
+@media(max-width:860px){
+  .tm-top .tm-lead,.tm-lead{grid-template-columns:150px 1fr}
+  .tm-lead .ph{padding:14px 0 14px 14px}
+  .tm-lead .ph img{min-height:0;aspect-ratio:5/6;width:100%;height:auto;border-radius:16px}
+  .tm-lead .tx{padding:16px 16px 16px 18px}
+}
+@media(max-width:760px){
+  .tm-head{align-items:flex-start}
+  .tm-meta span{padding:8px 12px;font-size:12px}.tm-meta b{font-size:15px}
+  .tm-tier{margin:40px 0 14px;font-size:10.5px;letter-spacing:.2em}
+  .tm-lead{border-radius:22px}.tm-lead h3{font-size:21px;margin:10px 0 6px}.tm-lead .sub{font-size:12px;gap:6px}.tm-lead .sub svg{width:14px;height:14px}.tm-lead .tm-badge{font-size:10.5px;padding:5px 10px}.tm-lead .tm-chips{margin-top:10px;gap:5px}.tm-lead .tm-chips span{font-size:10.5px;padding:4px 7px}
+  .tm-duo{gap:10px}
+  .tm-co{aspect-ratio:3/4.1;border-radius:20px}
+  .tm-co .ov{padding:60px 12px 14px}
+  .tm-glass{font-size:9.5px;padding:4px 8px}
+  .tm-co h3{font-size:16px;margin:8px 0 2px}.tm-co p{font-size:11.5px;line-height:1.35}
+  .tm-co .tm-chips{display:none}
+  .tm-queen{grid-template-columns:130px 1fr;border-radius:24px}.tm-queen .ph{margin:14px 0 14px 14px;min-height:170px;border-radius:16px}.tm-queen .tx{padding:16px;text-align:left;align-items:flex-start}.tm-queen .tm-badge{align-self:flex-start;font-size:10.5px;padding:5px 10px}.tm-queen h3{font-size:22px;margin:6px 0 8px}.tm-queen .crown{font-size:9.5px;letter-spacing:.14em}.tm-queen p{font-size:12.5px;margin-top:8px}
+  .tm-strip{gap:14px;padding:18px;border-radius:22px}.tm-strip .av{width:74px;height:74px}.tm-strip .k{font-size:9.5px;letter-spacing:.12em}.tm-strip h3{font-size:21px}.tm-strip p{font-size:12.5px}.tm-strip .tags span{font-size:10.5px;padding:5px 9px}
+  .tm-grid{gap:10px}
+  .tm-m{padding:16px 8px 14px;border-radius:18px}
+  .tm-m .av{width:64px;height:64px;margin-bottom:10px}
+  .tm-m h4{font-size:13.5px}.tm-m .r{font-size:9px;letter-spacing:.04em}
+  .tm-m p{font-size:10.5px;padding:3px 7px}.tm-m p svg{display:none}
+}
+
+/* pause looping animations off screen */
+.anim-off,.anim-off *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 
 <nav id="nav">
-  <a class="logo" href="#top"><img src="assets/img/gnt-globe.webp" alt="" width="44" height="30"><span>GLOBAL NOVA<small>TECHNOLOGIES</small></span></a>
+  <a class="logo" href="#top"><img src="assets/img/gnt-globe.webp" alt="" width="44" height="30" decoding="async"><span>GLOBAL NOVA<small>TECHNOLOGIES</small></span></a>
   <div class="links" id="links">
     <a href="#products">Products</a>
     <a href="#work">Work</a>
@@ -383,9 +495,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="orb fade" style="animation-delay:.4s">
       <div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div>
       <div class="spin"><b></b></div><div class="spin s2"><b></b></div>
-      <div class="globe"><img src="assets/img/gnt-globe.webp" alt="Global Nova Technologies" width="512" height="341"></div>
-      <div class="chip c1"><img src="assets/img/fixpro-icon.webp" alt="" width="30" height="30"><span>FixPro<small>Live on Google Play</small></span></div>
-      <div class="chip c2"><img src="assets/img/rydo-mark.webp" alt="" width="30" height="30" style="background:#7C3AED;padding:6px"><span>Rydo<small>Launching 2027</small></span></div>
+      <div class="globe"><img src="assets/img/gnt-globe.webp" alt="Global Nova Technologies" width="512" height="341" decoding="async"></div>
+      <div class="chip c1"><img src="assets/img/fixpro-icon.webp" alt="" width="30" height="30" decoding="async"><span>FixPro<small>Live on Google Play</small></span></div>
+      <div class="chip c2"><img src="assets/img/rydo-mark.webp" alt="" width="30" height="30" style="background:#7C3AED;padding:6px" decoding="async"><span>Rydo<small>Launching 2027</small></span></div>
     </div>
   </div>
   <div class="scrollhint"><i></i>SCROLL</div>
@@ -411,23 +523,23 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <article class="prod fix">
         <div class="info">
           <div class="tagrow"><span class="tag live">● Live on Google Play</span><span class="tag">Home services</span></div>
-          <h3><img src="assets/img/fixpro-icon.webp" alt="" width="56" height="56">FixPro</h3>
+          <h3><img src="assets/img/fixpro-icon.webp" alt="" width="56" height="56" decoding="async">FixPro</h3>
           <p>Trusted home-service pros at your doorstep: electricians, plumbers, mechanics, carpenters and more, booked in a few taps.</p>
           <ul><li>Verified professionals near you</li><li>Live map, booking and tracking</li><li>In-app voice calls and chat</li></ul>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.globalnova.fixpro" target="_blank" rel="noopener">Get it on Google Play</a>
         </div>
-        <div class="pic"><img src="assets/img/fixpro-app.webp" alt="FixPro app" loading="lazy" width="900" height="900"></div>
+        <div class="pic"><img src="assets/img/fixpro-app.webp" alt="FixPro app" loading="lazy" width="900" height="900" decoding="async"></div>
       </article>
 
       <article class="prod rydo">
         <div class="info">
           <div class="tagrow"><span class="tag soon">● Launching 2027</span><span class="tag">Rides</span></div>
-          <h3><img src="assets/img/rydo-mark.webp" alt="" width="56" height="56" style="background:rgba(255,255,255,.12);padding:9px">Rydo</h3>
+          <h3><img src="assets/img/rydo-mark.webp" alt="" width="56" height="56" style="background:rgba(255,255,255,.12);padding:9px" decoding="async">Rydo</h3>
           <p>Kohat's own bike and rickshaw ride app. Fair fares, verified riders, and riders keep 100% of what they earn.</p>
           <ul><li>Bike &amp; rickshaw rides in seconds</li><li>Live ride sharing for safety</li><li>0% commission for riders</li></ul>
           <a class="btn" href="https://bookrydo.online" target="_blank" rel="noopener">Join the beta</a>
         </div>
-        <div class="pic"><img src="assets/img/rydo-mark.webp" alt="Rydo" loading="lazy" width="647" height="512"></div>
+        <div class="pic"><img src="assets/img/rydo-mark.webp" alt="Rydo" loading="lazy" width="647" height="512" decoding="async"></div>
       </article>
     </div>
 
@@ -451,12 +563,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="count"><b id="wn">01</b> / 06</div>
     </div>
     <div class="track2" id="track">
-      <a class="work live rv" href="https://agpkohat.store/" target="_blank" rel="noopener" aria-label="Visit AGP Kohat website"><div class="im"><div class="bar"><i></i><i></i><i></i><span>agpkohat.store</span></div><img src="assets/img/agp.webp" alt="AGP Kohat" loading="lazy" width="1100" height="733"><span class="go">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div><div class="tx"><span class="cat">E-Commerce</span><h3>AGP Kohat</h3><p>Premium tech marketplace with custom PC builder and a fast, conversion-first checkout.</p></div></a>
-      <article class="work rv"><div class="im"><img src="assets/img/royalbaku.webp" alt="Royal Baku" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Travel &amp; Mobility</span><h3>Royal Baku</h3><p>Luxury car rentals, chauffeur services and curated Azerbaijan tours in one platform.</p></div></article>
-      <a class="work live rv" href="https://saqibmobileskohat.store/" target="_blank" rel="noopener" aria-label="Visit Saqib Mobiles website"><div class="im"><div class="bar"><i></i><i></i><i></i><span>saqibmobileskohat.store</span></div><img src="assets/img/saqib.webp" alt="Saqib Mobiles" loading="lazy" width="1100" height="733"><span class="go">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div><div class="tx"><span class="cat">Digital Retail</span><h3>Saqib Mobiles</h3><p>A mobile showroom turned into a smooth digital shopping experience.</p></div></a>
-      <article class="work rv"><div class="im"><img src="assets/img/shaheen.webp" alt="Shaheen Express" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Transport</span><h3>Shaheen Express</h3><p>Intercity bus booking with route discovery and a simple passenger journey.</p></div></article>
-      <article class="work rv"><div class="im"><img src="assets/img/broadway.webp" alt="Broadway Eatery" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Food &amp; Hospitality</span><h3>Broadway Eatery</h3><p>Mobile-first menu browsing and online ordering for a modern restaurant.</p></div></article>
-      <article class="work rv"><div class="im"><img src="assets/img/gull.webp" alt="Gull Fabrics" loading="lazy" width="1100" height="733"></div><div class="tx"><span class="cat">Fashion &amp; Lifestyle</span><h3>Gull Fabrics</h3><p>Premium fabric storefront built for easy discovery and online shopping.</p></div></article>
+      <a class="work live rv" href="https://agpkohat.store/" target="_blank" rel="noopener" aria-label="Visit AGP Kohat website"><div class="im"><div class="bar"><i></i><i></i><i></i><span>agpkohat.store</span></div><img src="assets/img/agp.webp" alt="AGP Kohat" loading="lazy" width="1100" height="733" decoding="async"><span class="go">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div><div class="tx"><span class="cat">E-Commerce</span><h3>AGP Kohat</h3><p>Premium tech marketplace with custom PC builder and a fast, conversion-first checkout.</p></div></a>
+      <article class="work rv"><div class="im"><img src="assets/img/royalbaku.webp" alt="Royal Baku" loading="lazy" width="1100" height="733" decoding="async"></div><div class="tx"><span class="cat">Travel &amp; Mobility</span><h3>Royal Baku</h3><p>Luxury car rentals, chauffeur services and curated Azerbaijan tours in one platform.</p></div></article>
+      <a class="work live rv" href="https://saqibmobileskohat.store/" target="_blank" rel="noopener" aria-label="Visit Saqib Mobiles website"><div class="im"><div class="bar"><i></i><i></i><i></i><span>saqibmobileskohat.store</span></div><img src="assets/img/saqib.webp" alt="Saqib Mobiles" loading="lazy" width="1100" height="733" decoding="async"><span class="go">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div><div class="tx"><span class="cat">Digital Retail</span><h3>Saqib Mobiles</h3><p>A mobile showroom turned into a smooth digital shopping experience.</p></div></a>
+      <article class="work rv"><div class="im"><img src="assets/img/shaheen.webp" alt="Shaheen Express" loading="lazy" width="1100" height="733" decoding="async"></div><div class="tx"><span class="cat">Transport</span><h3>Shaheen Express</h3><p>Intercity bus booking with route discovery and a simple passenger journey.</p></div></article>
+      <article class="work rv"><div class="im"><img src="assets/img/broadway.webp" alt="Broadway Eatery" loading="lazy" width="1100" height="733" decoding="async"></div><div class="tx"><span class="cat">Food &amp; Hospitality</span><h3>Broadway Eatery</h3><p>Mobile-first menu browsing and online ordering for a modern restaurant.</p></div></article>
+      <article class="work rv"><div class="im"><img src="assets/img/gull.webp" alt="Gull Fabrics" loading="lazy" width="1100" height="733" decoding="async"></div><div class="tx"><span class="cat">Fashion &amp; Lifestyle</span><h3>Gull Fabrics</h3><p>Premium fabric storefront built for easy discovery and online shopping.</p></div></article>
       <article class="work end rv"><span class="eb">Next could be yours</span><h3>Let's build your project.</h3><a class="btn" href="#contact">Start a project</a></article>
     </div>
   </div>
@@ -502,51 +614,76 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <!-- TEAM -->
 <section id="team">
   <div class="wrap">
-    <span class="eb rv">The team</span>
-    <h2 class="h2 rv">The people <span class="grad">behind the work</span></h2>
-
-    <div class="founders">
-      <div class="fd rv">
-        <div class="ph"><img src="assets/img/ahmed.webp" alt="Ahmed Asghar Khan" loading="lazy" width="560" height="672"></div>
-        <div class="tx">
-          <span class="role">Founder &amp; CEO</span>
-          <h3>Ahmed Asghar Khan</h3>
-          <p class="fs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span>Full Stack Web &amp; App Dev</span></p>
-          <div class="sk"><span>Team Leader</span><span>Leadership</span><span>Product</span></div>
-        </div>
+    <div class="tm-head">
+      <div>
+        <span class="eb rv">The team</span>
+        <h2 class="h2 rv">The people <span class="grad">behind the work</span></h2>
+        <p class="lead rv">A focused team in Pakistan, working with partners in Baku, London and Dubai.</p>
       </div>
-      <div class="fd co rv" style="--d:.1s">
-        <div class="ph"><img src="assets/img/ishaq.webp" alt="Ishaq Hussain" loading="lazy" width="640" height="640"></div>
-        <div class="tx">
-          <span class="role">Co-Founder &amp; COO</span>
-          <h3>Ishaq Hussain</h3>
-          <p>Frontend Web &amp; App</p>
-          <div class="sk"><span>Frontend</span><span>Apps</span><span>Web</span></div>
-        </div>
-      </div>
-      <div class="fd co rv" style="--d:.2s">
-        <div class="ph"><img src="assets/img/iqbal.webp" alt="Iqbal Khan" loading="lazy" width="640" height="640"></div>
-        <div class="tx">
-          <span class="role">Co-Founder</span>
-          <h3>Iqbal Khan</h3>
-          <p>Marketing &amp; Sales Manager</p>
-          <div class="sk"><span>Marketing</span><span>Sales</span><span>Growth</span></div>
-        </div>
-      </div>
+      <div class="tm-meta rv"><span><b>8</b> people</span><span><b>4</b> cities</span><span><b>2</b> live products</span></div>
     </div>
 
-    <div class="crews">
-      <div class="cg"><div class="grp rv"><span class="lg">Women executive</span><span class="sm">Women</span></div><div class="crew c1">
-        <div class="mem rv wmn" style="--d:0.1s"><img src="assets/img/eman.webp" alt="Eman" loading="lazy" width="560" height="672"><h4>Eman</h4><div class="r">Women's Team Lead</div><p>Creative Frontend Engineer</p></div>
-      </div></div>
-      <div class="cg gp"><div class="grp rv">Global partners</div><div class="crew c3">
-        <div class="mem rv" style="--d:0.15s"><img src="assets/img/farzand.webp" alt="Farzand" loading="lazy" width="560" height="700"><h4>Farzand</h4><div class="r">Marketing Partner</div><p>Baku, Azerbaijan</p></div>
-        <div class="mem rv" style="--d:0.2s"><img src="assets/img/bilal.webp" alt="Bilal Ahmed" loading="lazy" width="560" height="751"><h4>Bilal Ahmed</h4><div class="r">Marketing Partner</div><p>London, UK</p></div>
-        <div class="mem rv" style="--d:0.25s"><img src="assets/img/faizan.webp" alt="Faizan" loading="lazy" width="560" height="640"><h4>Faizan</h4><div class="r">Marketing Manager</div><p>Dubai, UAE</p></div>
-      </div></div>
-      <div class="cg"><div class="grp rv">Core Team</div><div class="crew c1">
-        <div class="mem rv" style="--d:0.05s"><img src="assets/img/hammad.webp" alt="Hammad Khan" loading="lazy" width="560" height="840"><h4>Hammad Khan</h4><div class="r">Frontend Developer</div><p>Web Developer</p></div>
-      </div></div>
+    <div class="tm-tier rv">Leadership</div>
+    <div class="tm-top">
+      <article class="tm-lead rv">
+        <div class="ph"><img src="assets/img/ahmed-lead.webp" alt="Ahmed Asghar Khan" loading="lazy" decoding="async" width="560" height="672"></div>
+        <div class="tx">
+          <span class="tm-badge">Founder &amp; CEO</span>
+          <h3>Ahmed Asghar Khan</h3>
+          <p class="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span>Full Stack Web &amp; App Dev</span></p>
+          <div class="tm-chips"><span>Team Leader</span><span>Leadership</span><span>Product</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="tm-tier rv">Co-founders</div>
+    <div class="tm-duo">
+      <article class="tm-co rv" style="--d:.05s">
+        <img src="assets/img/ishaq.webp" alt="Ishaq Hussain" loading="lazy" decoding="async" width="640" height="640">
+        <div class="ov">
+          <span class="tm-glass">Co-Founder &amp; COO</span>
+          <h3>Ishaq Hussain</h3>
+          <p>Frontend Web &amp; App</p>
+          <div class="tm-chips"><span>Frontend</span><span>Apps</span><span>Web</span></div>
+        </div>
+      </article>
+      <article class="tm-co rv" style="--d:.15s">
+        <img src="assets/img/iqbal.webp" alt="Iqbal Khan" loading="lazy" decoding="async" width="640" height="640">
+        <div class="ov">
+          <span class="tm-glass">Co-Founder</span>
+          <h3>Iqbal Khan</h3>
+          <p>Marketing &amp; Sales Manager</p>
+          <div class="tm-chips"><span>Marketing</span><span>Sales</span><span>Growth</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="tm-tier rv">Growth &amp; partnerships</div>
+    <article class="tm-strip rv">
+      <div class="av"><img src="assets/img/marketing-lead.webp" alt="Mazhar Bangash" loading="lazy" decoding="async" width="480" height="480"></div>
+      <div class="who">
+        <span class="k">Head of Influencer Marketing</span>
+        <h3>Mazhar Bangash</h3>
+        <p>Brings Rydo, FixPro and our products to life with creators across Pakistan.</p>
+      </div>
+      <div class="tags"><span>Creators</span><span>TikTok</span><span>Brand partnerships</span></div>
+    </article>
+
+    <div class="tm-crew">
+      <div>
+        <div class="tm-tier rv">Global partners</div>
+        <div class="tm-grid g3">
+        <div class="tm-m rv" style="--d:0.05s"><div class="av"><img src="assets/img/farzand.webp" alt="Farzand" loading="lazy" decoding="async" width="560" height="700"></div><h4>Farzand</h4><div class="r">Marketing Partner</div><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Baku, Azerbaijan</span></p></div>
+        <div class="tm-m rv" style="--d:0.1s"><div class="av"><img src="assets/img/bilal.webp" alt="Bilal Ahmed" loading="lazy" decoding="async" width="560" height="751"></div><h4>Bilal Ahmed</h4><div class="r">Marketing Partner</div><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>London, UK</span></p></div>
+        <div class="tm-m rv" style="--d:0.15s"><div class="av"><img src="assets/img/faizan.webp" alt="Faizan" loading="lazy" decoding="async" width="560" height="640"></div><h4>Faizan</h4><div class="r">Marketing Manager</div><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Dubai, UAE</span></p></div>
+        </div>
+      </div>
+      <div>
+        <div class="tm-tier rv">Core team</div>
+        <div class="tm-grid g1">
+        <div class="tm-m rv" style="--d:0.05s"><div class="av"><img src="assets/img/hammad.webp" alt="Hammad Khan" loading="lazy" decoding="async" width="560" height="840"></div><h4>Hammad Khan</h4><div class="r">Frontend Developer</div><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Web Developer</span></p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -608,7 +745,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="assets/img/gnt-globe.webp" alt="" width="44" height="30"><span>GLOBAL NOVA<small>TECHNOLOGIES</small></span></a>
+    <a class="logo" href="#top"><img src="assets/img/gnt-globe.webp" alt="" width="44" height="30" decoding="async"><span>GLOBAL NOVA<small>TECHNOLOGIES</small></span></a>
     <span>© <span id="yr">2026</span> Global Nova Technologies. All rights reserved.</span>
   </div>
 </footer>
@@ -745,6 +882,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       .catch(function(){ st.style.color = '#DC2626'; st.textContent = 'Could not send. Please email us directly.'; })
       .finally(function(){ sb.disabled = false; sb.textContent = 'Send message'; });
   });
+})();
+</script>
+
+<script>
+/* pause looping animations when their block is off screen (saves battery + frames) */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var els=document.querySelectorAll('.orb, .mq, .prod.rydo, .hero');
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('anim-off', !e.isIntersecting); }); },{rootMargin:'120px 0px'});
+  els.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
